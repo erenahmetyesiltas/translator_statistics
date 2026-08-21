@@ -3,7 +3,11 @@
   "name": "Translator Stats",
   "version": "1.0",
   "description": "A Chrome extension that provides translation statistics.",
-  "permissions": ["contextMenus", "storage", "scripting"],
+  "permissions": ["contextMenus", "storage", "unlimitedStorage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Translator Stats"
+  },
   "background": {
     "service_worker": "background.js"
   },

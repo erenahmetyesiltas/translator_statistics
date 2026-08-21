@@ -1,6 +1,6 @@
 #my-extension-tooltip {
   position: absolute;
-  z-index: 999999; /* En üstte görünmesi için */
+  z-index: 999999;
   background: rgba(159, 152, 141, 0.974);
   color: #333333;
   border: 1px solid #e0e0e0;

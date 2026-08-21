@@ -1,10 +1,11 @@
 const general_id = "translatorStats";
+const SYNC_KEY = "sync_delta_queue";
+const MAX_QUEUE_LIMIT = 60; // 100 KB kota sınırını aşmamak için tampon boyutu
 
-// 1. Veritabanını Açma veya Oluşturma Fonksiyonu
+// 1. IndexedDB Başlatma (UUID keyPath destekli)
 function openDatabase() {
   return new Promise((resolve, reject) => {
-    // "TranslatorStatsDB" adında bir veritabanı oluşturuyoruz (Versiyon: 1)
-    const request = indexedDB.open("TranslatorStatsDB", 1);
+    const request = indexedDB.open("TranslatorStatsDB", 2);
 
     request.onerror = (event) => {
       console.error("Veritabanı açılırken hata oluştu:", event.target.error);
@@ -13,16 +14,12 @@ function openDatabase() {
 
     request.onupgradeneeded = (event) => {
       const db = event.target.result;
-      // Eğer 'translations' adında bir tablo (object store) yoksa oluşturuyoruz
-      // id alanını otomatik artan (autoIncrement) yapıyoruz
-      if (!db.objectStoreNames.contains("translations")) {
-        const store = db.createObjectStore("translations", {
-          keyPath: "id",
-          autoIncrement: true,
-        });
-        // İleride tarihlere göre hızlı arama yapabilmek için indeks ekleyebiliriz
-        store.createIndex("date", "translationDate", { unique: false });
+      if (db.objectStoreNames.contains("translations")) {
+        db.deleteObjectStore("translations");
       }
+      const store = db.createObjectStore("translations", { keyPath: "id" });
+      store.createIndex("timestamp", "timestamp", { unique: false });
+      store.createIndex("fullDate", "fullDate", { unique: false });
     };
 
     request.onsuccess = (event) => {
@@ -31,46 +28,98 @@ function openDatabase() {
   });
 }
 
-// 2. Çeviri Verisini Veritabanına Kaydetme Fonksiyonu
-async function saveTranslationToDB(word, translation) {
+// 2. IndexedDB Kayıt / Güncelleme (Upsert)
+async function upsertRecordToDB(record) {
   const db = await openDatabase();
-
-  const now = new Date();
-  const day = now.getDate();
-  const month = now.getMonth() + 1; // Ocak 0'dan başlar, o yüzden +1
-  const year = now.getFullYear();
-
-  const record = {
-    originalWord: word,
-    translatedWord: translation,
-    day: day,
-    month: month,
-    year: year,
-    fullDate: now.toISOString().split("T")[0], // YYYY-MM-DD formatı (isteğe bağlı kolaylık)
-    timestamp: now.getTime(),
-  };
-
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(["translations"], "readwrite");
     const store = transaction.objectStore("translations");
-    const request = store.add(record);
 
-    request.onsuccess = () => {
-      console.log(
-        "Kelime başarıyla IndexedDB'ye kaydedildi:",
-        record.originalWord,
-      );
-      resolve(true);
+    const getReq = store.get(record.id);
+    getReq.onsuccess = () => {
+      const existing = getReq.result;
+      if (!existing || existing.timestamp <= record.timestamp) {
+        store.put(record);
+      }
     };
 
-    request.onerror = (event) => {
-      console.error("Kayıt sırasında hata:", event.target.error);
-      reject(event.target.error);
-    };
+    transaction.oncomplete = () => resolve(true);
+    transaction.onerror = (event) => reject(event.target.error);
   });
 }
 
-// Sağ tık menüsü oluşturma
+// 3. sync Kuyruğuna Küçük Delta Paketi Atma
+async function pushToSyncQueue(deltaItem) {
+  try {
+    const data = await chrome.storage.sync.get(SYNC_KEY);
+    let queue = data[SYNC_KEY] || [];
+
+    const index = queue.findIndex((item) => item.i === deltaItem.i);
+    if (index !== -1) {
+      queue[index] = deltaItem;
+    } else {
+      queue.push(deltaItem);
+    }
+
+    if (queue.length > MAX_QUEUE_LIMIT) {
+      queue = queue.slice(-MAX_QUEUE_LIMIT);
+    }
+
+    await chrome.storage.sync.set({ [SYNC_KEY]: queue });
+  } catch (error) {
+    console.error("Sync kuyruğuna yazma hatası:", error);
+  }
+}
+
+// 4. Uzak Cihazdan Gelen Kuyruğu Yerel IndexedDB'ye Aktarma
+async function processIncomingSync(queue) {
+  if (!Array.isArray(queue) || queue.length === 0) return;
+
+  for (const item of queue) {
+    const recordDate = new Date(item.ts);
+    const record = {
+      id: item.i,
+      originalWord: item.w,
+      translatedWord: item.t,
+      day: recordDate.getDate(),
+      month: recordDate.getMonth() + 1,
+      year: recordDate.getFullYear(),
+      fullDate: recordDate.toISOString().split("T")[0],
+      timestamp: item.ts,
+    };
+    await upsertRecordToDB(record);
+  }
+}
+
+// 5. Yeni Çeviriyi Yerelde Oluşturup Senkronizasyonu Başlatma
+async function saveTranslationWithSync(word, translation) {
+  const now = new Date();
+  const recordId = crypto.randomUUID();
+
+  const record = {
+    id: recordId,
+    originalWord: word,
+    translatedWord: translation,
+    day: now.getDate(),
+    month: now.getMonth() + 1,
+    year: now.getFullYear(),
+    fullDate: now.toISOString().split("T")[0],
+    timestamp: now.getTime(),
+  };
+
+  // A. Önce bu bilgisayarın IndexedDB'sine kaydet
+  await upsertRecordToDB(record);
+
+  // B. Diğer bilgisayarlar için delta paketini kuyruğa at
+  await pushToSyncQueue({
+    i: record.id,
+    w: record.originalWord,
+    t: record.translatedWord,
+    ts: record.timestamp,
+  });
+}
+
+// Context Menu Oluşturma
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: general_id,
@@ -79,24 +128,19 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-// 3. Kullanıcı menüye tıkladığında çalışacak olay
+// Sağ Tık Çeviri Akışı
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === general_id && info.selectionText) {
     const selectedWord = info.selectionText.trim();
 
     try {
-      // Google Çeviri'nin ücretsiz endpoints üzerinden isteği atıyoruz (sl: auto, tl: tr)
-      //// bu API'yi değiştirebiliriz.
-      // Alternatif Ücretsiz API'ler: İleride Google istek sınırına takılma ihtimaline karşı MyMemory Translation API ([https://api.mymemory.translated.net/get?q=word&langpair=en](https://api.mymemory.translated.net/get?q=word&langpair=en)|tr) veya kendi sunucunuza kurabileceğiniz açık kaynaklı LibreTranslate gibi alternatifleri de tamamen ücretsiz olarak tercih edebilirsiniz.
       const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q=${encodeURIComponent(selectedWord)}`;
       const response = await fetch(url);
       const data = await response.json();
       const translatedText = data[0].map((item) => item[0]).join("");
 
-      // İstek başarılı olunca veriyi yerel veritabanına kaydediyoruz
-      await saveTranslationToDB(selectedWord, translatedText);
+      await saveTranslationWithSync(selectedWord, translatedText);
 
-      // Çeviri sonucunu content.js'e güvenli şekilde gönder
       if (tab?.id) {
         chrome.tabs
           .sendMessage(tab.id, {
@@ -105,15 +149,19 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
             translation: translatedText,
           })
           .catch((err) => {
-            // İlgili sekmede content.js aktif değilse veya dinleyici yoksa hatayı sessizce yakala
-            console.warn(
-              "Content script dinleyicisi bulunamadı (Sayfayı yenilemeniz gerekebilir):",
-              err.message,
-            );
+            console.warn("Tooltip dinleyicisi bulunamadı:", err.message);
           });
       }
     } catch (error) {
-      console.error("Çeviri veya veritabanı kayıt hatası:", error);
+      console.error("Çeviri veya senkronizasyon hatası:", error);
     }
+  }
+});
+
+// 6. Diğer Bilgisayardan Veri Geldiğinde Tetiklenen Listener
+chrome.storage.onChanged.addListener(async (changes, areaName) => {
+  if (areaName === "sync" && changes[SYNC_KEY]) {
+    const newQueue = changes[SYNC_KEY].newValue;
+    await processIncomingSync(newQueue);
   }
 });
