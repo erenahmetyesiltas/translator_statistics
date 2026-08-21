@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Translator Stats",
+  "version": "1.0",
+  "description": "A Chrome extension that provides translation statistics.",
+  "permissions": ["contextMenus", "storage", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["tooltip.css"]
+    }
+  ]
+}

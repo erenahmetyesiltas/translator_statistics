@@ -1,0 +1,40 @@
+#my-extension-tooltip {
+  position: absolute;
+  z-index: 999999; /* En üstte görünmesi için */
+  background: rgba(159, 152, 141, 0.974);
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.tooltip-header {
+  font-weight: bold;
+  color: #1a73e8;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 4px;
+}
+
+.tooltip-body {
+  margin-bottom: 10px;
+}
+
+.tooltip-close-btn {
+  background: #f1f3f4;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  float: right;
+}
+
+.tooltip-close-btn:hover {
+  background: #e8eaed;
+}
