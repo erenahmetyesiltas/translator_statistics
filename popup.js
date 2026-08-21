@@ -3,6 +3,17 @@ let allRecords = [];
 function openDatabase() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("TranslatorStatsDB", 2);
+
+    // Veritabanı veya tablo henüz yoksa oluşturulmasını garanti et
+    request.onupgradeneeded = (event) => {
+      const db = event.target.result;
+      if (!db.objectStoreNames.contains("translations")) {
+        const store = db.createObjectStore("translations", { keyPath: "id" });
+        store.createIndex("timestamp", "timestamp", { unique: false });
+        store.createIndex("fullDate", "fullDate", { unique: false });
+      }
+    };
+
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
@@ -119,28 +130,48 @@ function displayView(viewType) {
     .join("");
 }
 
-async function initPopup() {
-  const db = await openDatabase();
-  const tx = db.transaction("translations", "readonly");
-  const store = tx.objectStore("translations");
-  const request = store.getAll();
+function bindButtons() {
+  document.querySelectorAll(".stat-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      document
+        .querySelectorAll(".stat-card")
+        .forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
 
-  request.onsuccess = () => {
-    allRecords = request.result || [];
-    displayView("recent");
-
-    document.querySelectorAll(".stat-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        document
-          .querySelectorAll(".stat-card")
-          .forEach((c) => c.classList.remove("active"));
-        card.classList.add("active");
-
-        const viewType = card.getAttribute("data-type");
-        displayView(viewType);
-      });
+      const viewType = card.getAttribute("data-type");
+      displayView(viewType);
     });
-  };
+  });
+}
+
+async function initPopup() {
+  bindButtons(); // Butonları her ihtimale karşı baştan dinlemeye al
+
+  try {
+    const db = await openDatabase();
+    if (!db.objectStoreNames.contains("translations")) {
+      displayView("recent");
+      return;
+    }
+
+    const tx = db.transaction("translations", "readonly");
+    const store = tx.objectStore("translations");
+    const request = store.getAll();
+
+    request.onsuccess = () => {
+      allRecords = request.result || [];
+      displayView("recent");
+    };
+
+    request.onerror = (err) => {
+      console.error("Veri okuma hatası:", err);
+      displayView("recent");
+    };
+  } catch (error) {
+    console.error("Popup DB başlatma hatası:", error);
+    const container = document.getElementById("recent-words");
+    container.innerHTML = `<div class="empty-msg">Failed to load statistics.</div>`;
+  }
 }
 
 function escapeHtml(text) {
