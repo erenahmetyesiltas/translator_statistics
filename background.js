@@ -1,6 +1,20 @@
 const general_id = "translatorStats";
 const SYNC_KEY = "sync_delta_queue";
 const MAX_QUEUE_LIMIT = 60; // 100 KB kota sınırını aşmamak için tampon boyutu
+const TARGET_LANG_KEY = "targetLang";
+const DEFAULT_TARGET_LANG = "tr";
+
+// Popup'taki dil seçeneklerinden kaydedilen hedef dil.
+// Değiştirildiğinde sadece bundan sonraki çeviriler etkilenir.
+async function getTargetLanguage() {
+  try {
+    const data = await chrome.storage.local.get(TARGET_LANG_KEY);
+    return data[TARGET_LANG_KEY] || DEFAULT_TARGET_LANG;
+  } catch (error) {
+    console.error("Hedef dil okunamadı:", error);
+    return DEFAULT_TARGET_LANG;
+  }
+}
 
 // Senkronizasyon aç/kapa bayrağı. Popup'taki durum lambası da bu değeri okur.
 async function isSyncEnabled() {
@@ -143,9 +157,15 @@ chrome.runtime.onInstalled.addListener(async () => {
   });
 
   // Bayrağı ilk kurulumda açık olarak yaz ki durum lambası net bir değer okusun
-  const settings = await chrome.storage.local.get("syncEnabled");
+  const settings = await chrome.storage.local.get([
+    "syncEnabled",
+    TARGET_LANG_KEY,
+  ]);
   if (typeof settings.syncEnabled !== "boolean") {
     await chrome.storage.local.set({ syncEnabled: true });
+  }
+  if (!settings[TARGET_LANG_KEY]) {
+    await chrome.storage.local.set({ [TARGET_LANG_KEY]: DEFAULT_TARGET_LANG });
   }
 });
 
@@ -155,7 +175,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     const selectedWord = info.selectionText.trim();
 
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q=${encodeURIComponent(selectedWord)}`;
+      const targetLang = await getTargetLanguage();
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(selectedWord)}`;
       const response = await fetch(url);
       const data = await response.json();
       const translatedText = data[0].map((item) => item[0]).join("");

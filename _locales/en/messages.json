@@ -6,5 +6,17 @@
   "syncSettingsTooltip": {
     "message": "Please, synchronize your account for extension to obtain pure statistics.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "languageSettingsLabel": {
+    "message": "Language"
+  },
+  "languagePanelTitle": {
+    "message": "Which language should words be translated into?"
+  },
+  "languageHint": {
+    "message": "Applies to new translations only."
+  },
+  "languageSaved": {
+    "message": "Saved. New translations will use this language."
   }
 }

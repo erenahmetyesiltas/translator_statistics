@@ -144,6 +144,79 @@ function bindButtons() {
   });
 }
 
+// Ceviri bulunamazsa HTML'deki varsayilan Ingilizce metin oldugu gibi kalir.
+function applyMessage(element, key) {
+  if (!element) return;
+  const text = chrome.i18n.getMessage(key);
+  if (text) element.textContent = text;
+}
+
+// Hedef dil ayari. background.js ceviri isteginde ayni anahtari okur.
+const TARGET_LANG_KEY = "targetLang";
+const DEFAULT_TARGET_LANG = "tr";
+
+// Dil secenekleri paneli: secim aninda kaydedilir ve bundan sonraki
+// cevirilerde kullanilir; gecmis kayitlar oldugu gibi kalir.
+function bindLanguageSettings() {
+  const button = document.getElementById("lang-btn");
+  const panel = document.getElementById("lang-panel");
+  const select = document.getElementById("lang-select");
+  const hint = document.getElementById("lang-hint");
+  const label = document.getElementById("lang-label");
+  const title = document.getElementById("lang-panel-title");
+  if (!button || !panel || !select) return;
+
+  applyMessage(label, "languageSettingsLabel");
+  applyMessage(title, "languagePanelTitle");
+  applyMessage(hint, "languageHint");
+  const savedText =
+    chrome.i18n.getMessage("languageSaved") || "Saved. New translations will use this language.";
+  const hintText = hint ? hint.textContent : "";
+
+  chrome.storage.local.get(TARGET_LANG_KEY, (data) => {
+    select.value = data[TARGET_LANG_KEY] || DEFAULT_TARGET_LANG;
+  });
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (open) select.focus();
+  };
+
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(panel.hidden);
+  });
+
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setOpen(panel.hidden);
+    }
+  });
+
+  select.addEventListener("change", () => {
+    chrome.storage.local.set({ [TARGET_LANG_KEY]: select.value }, () => {
+      if (!hint) return;
+      hint.textContent = savedText;
+      hint.classList.add("saved");
+      setTimeout(() => {
+        hint.textContent = hintText;
+        hint.classList.remove("saved");
+      }, 1800);
+    });
+  });
+
+  // Panel disina tiklayinca veya Esc ile kapansin
+  panel.addEventListener("click", (event) => event.stopPropagation());
+  document.addEventListener("click", () => {
+    if (!panel.hidden) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) setOpen(false);
+  });
+}
+
 // Sag ustteki "Sync Settings" baglantisi.
 // Etiket ve aciklama, Chrome'un arayuz diline gore _locales altindan gelir.
 function bindSyncSettings() {
@@ -151,12 +224,9 @@ function bindSyncSettings() {
   const label = document.getElementById("sync-label");
   if (!wrapper || !label) return;
 
-  // getMessage cevirisi bulamazsa bos string doner; o zaman HTML'deki
-  // varsayilan Ingilizce metinler oldugu gibi kalir.
-  const labelText = chrome.i18n.getMessage("syncSettingsLabel");
+  applyMessage(label, "syncSettingsLabel");
   const tooltipText = chrome.i18n.getMessage("syncSettingsTooltip");
 
-  if (labelText) label.textContent = labelText;
   wrapper.title =
     tooltipText ||
     "Please, synchronize your account for extension to obtain pure statistics.";
@@ -181,6 +251,7 @@ function bindSyncSettings() {
 async function initPopup() {
   bindButtons(); // Butonları her ihtimale karşı baştan dinlemeye al
   bindSyncSettings();
+  bindLanguageSettings();
 
   try {
     const db = await openDatabase();
