@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – Masukan"
+  },
+  "languageTooltip": {
+    "message": "Pilih bahasa tujuan penerjemahan kata."
   }
 }

@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – 意見回饋"
+  },
+  "languageTooltip": {
+    "message": "選擇您希望將單字翻譯成的語言。"
   }
 }

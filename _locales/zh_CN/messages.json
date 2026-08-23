@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – 反馈"
+  },
+  "languageTooltip": {
+    "message": "选择你希望将单词翻译成的语言。"
   }
 }

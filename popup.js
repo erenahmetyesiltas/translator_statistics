@@ -212,6 +212,13 @@ function bindLanguageSettings() {
   applyMessage(label, "languageSettingsLabel");
   applyMessage(title, "languagePanelTitle");
   applyMessage(hint, "languageHint");
+
+  // Butonun uzerine gelince cikan aciklama
+  button.title = getText(
+    "languageTooltip",
+    "Choose a language which you prefer translated words to it.",
+  );
+  button.setAttribute("aria-label", button.title);
   const savedText =
     chrome.i18n.getMessage("languageSaved") ||
     "Saved. New translations will use this language.";
@@ -275,6 +282,10 @@ function bindSyncSettings() {
     tooltipText ||
     "Please, synchronize your account for extension to obtain pure statistics.";
   wrapper.setAttribute("aria-label", wrapper.title);
+
+  label.title =
+    tooltipText || "Choose a language which you prefer translated words to it.";
+  wrapper.setAttribute("aria-label", label.title);
 
   const openSyncSettings = () => {
     // chrome:// adresleri normal link ile acilamaz, chrome.tabs.create gerekir

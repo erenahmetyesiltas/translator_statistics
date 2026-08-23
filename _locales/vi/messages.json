@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – Góp ý"
+  },
+  "languageTooltip": {
+    "message": "Chọn ngôn ngữ bạn muốn dịch các từ sang."
   }
 }

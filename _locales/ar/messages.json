@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – ملاحظات"
+  },
+  "languageTooltip": {
+    "message": "اختر اللغة التي تريد ترجمة الكلمات إليها."
   }
 }

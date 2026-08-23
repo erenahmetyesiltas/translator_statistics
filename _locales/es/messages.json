@@ -45,5 +45,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – Comentarios"
+  },
+  "languageTooltip": {
+    "message": "Elige el idioma al que quieres que se traduzcan las palabras."
   }
 }

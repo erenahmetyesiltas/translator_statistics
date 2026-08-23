@@ -57,5 +57,8 @@
   },
   "feedbackSubject": {
     "message": "Translator Stats – Görüş ve Öneri"
+  },
+  "languageTooltip": {
+    "message": "Kelimelerin çevrilmesini istediğiniz dili seçin."
   }
 }
