@@ -2,6 +2,18 @@ const general_id = "translatorStats";
 const SYNC_KEY = "sync_delta_queue";
 const MAX_QUEUE_LIMIT = 60; // 100 KB kota sınırını aşmamak için tampon boyutu
 
+// Senkronizasyon aç/kapa bayrağı. Popup'taki durum lambası da bu değeri okur.
+async function isSyncEnabled() {
+  try {
+    const settings = await chrome.storage.local.get("syncEnabled");
+    // Ayar hiç yazılmadıysa senkronizasyon varsayılan olarak açıktır
+    return settings.syncEnabled !== false;
+  } catch (error) {
+    console.error("Sync ayarı okunamadı:", error);
+    return false;
+  }
+}
+
 // 1. IndexedDB Başlatma (UUID keyPath destekli)
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -50,6 +62,8 @@ async function upsertRecordToDB(record) {
 
 // 3. sync Kuyruğuna Küçük Delta Paketi Atma
 async function pushToSyncQueue(deltaItem) {
+  if (!(await isSyncEnabled())) return;
+
   try {
     const data = await chrome.storage.sync.get(SYNC_KEY);
     let queue = data[SYNC_KEY] || [];
@@ -74,6 +88,7 @@ async function pushToSyncQueue(deltaItem) {
 // 4. Uzak Cihazdan Gelen Kuyruğu Yerel IndexedDB'ye Aktarma
 async function processIncomingSync(queue) {
   if (!Array.isArray(queue) || queue.length === 0) return;
+  if (!(await isSyncEnabled())) return;
 
   for (const item of queue) {
     const recordDate = new Date(item.ts);
@@ -120,12 +135,18 @@ async function saveTranslationWithSync(word, translation) {
 }
 
 // Context Menu Oluşturma
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(async () => {
   chrome.contextMenus.create({
     id: general_id,
     title: "translate '%s' and save",
     contexts: ["selection"],
   });
+
+  // Bayrağı ilk kurulumda açık olarak yaz ki durum lambası net bir değer okusun
+  const settings = await chrome.storage.local.get("syncEnabled");
+  if (typeof settings.syncEnabled !== "boolean") {
+    await chrome.storage.local.set({ syncEnabled: true });
+  }
 });
 
 // Sağ Tık Çeviri Akışı

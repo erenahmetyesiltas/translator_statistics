@@ -144,8 +144,61 @@ function bindButtons() {
   });
 }
 
+// Sag ustteki durum lambasi: sync acikken yesil, kapaliyken kirmizi yanar
+async function updateSyncLed() {
+  const led = document.getElementById("sync-led");
+  if (!led) return;
+
+  let isOn = false;
+  try {
+    const settings = await chrome.storage.local.get("syncEnabled");
+    // Ayar hic yazilmadiysa senkronizasyon varsayilan olarak aciktir
+    const enabled = settings.syncEnabled !== false;
+
+    if (enabled) {
+      // chrome.storage.sync gercekten erisilebilir mi diye dogrula
+      await chrome.storage.sync.get(null);
+      isOn = true;
+    }
+  } catch (error) {
+    console.error("Sync durumu okunamadi:", error);
+    isOn = false;
+  }
+
+  const wrapper = document.getElementById("sync-status");
+  const label = document.getElementById("sync-label");
+
+  led.classList.toggle("on", isOn);
+  led.classList.toggle("off", !isOn);
+
+  if (wrapper) {
+    wrapper.classList.toggle("on", isOn);
+    wrapper.classList.toggle("off", !isOn);
+    wrapper.title = isOn ? "Synchronization: ON" : "Synchronization: OFF";
+  }
+
+  if (label) {
+    label.textContent = isOn ? "Sync On" : "Sync Off";
+  }
+}
+
+// Etikete tiklaninca Chrome'un senkronizasyon ayarlari sayfasini ac.
+// chrome:// adresleri normal link ile acilamaz, chrome.tabs.create gerekir.
+function bindSyncLabel() {
+  const label = document.getElementById("sync-label");
+  if (!label) return;
+
+  label.addEventListener("click", () => {
+    chrome.tabs.create({ url: "chrome://settings/syncSetup" }, () => {
+      window.close();
+    });
+  });
+}
+
 async function initPopup() {
   bindButtons(); // Butonları her ihtimale karşı baştan dinlemeye al
+  bindSyncLabel();
+  updateSyncLed();
 
   try {
     const db = await openDatabase();
@@ -181,3 +234,10 @@ function escapeHtml(text) {
 }
 
 document.addEventListener("DOMContentLoaded", initPopup);
+
+// Ayar baska bir yerden degistirilirse lamba aninda guncellensin
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "local" && changes.syncEnabled) {
+    updateSyncLed();
+  }
+});
