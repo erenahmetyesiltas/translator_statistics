@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "إعدادات المزامنة",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "يرجى مزامنة حسابك لتحصل الإضافة على إحصاءات كاملة.",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}

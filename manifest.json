@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "default_locale": "en",
   "name": "Translator Stats",
   "version": "1.0",
   "description": "A Chrome extension that provides translation statistics.",

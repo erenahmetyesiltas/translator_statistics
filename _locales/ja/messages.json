@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "同期設定",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "拡張機能が正確な統計を取得できるよう、アカウントを同期してください。",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}

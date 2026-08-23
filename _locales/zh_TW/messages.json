@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "同步設定",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "請同步您的帳戶，以便擴充功能取得完整的統計資料。",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}

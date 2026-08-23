@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "Sync Settings",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "Please, synchronize your account for extension to obtain pure statistics.",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}

@@ -19,106 +19,91 @@
         border: 1px solid #e2e8f0;
       }
 
+      /* Baslik solda, sync baglantisi sagda; artik ayni satirda akiyorlar */
       .top-bar {
-        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         margin-bottom: 10px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #e2e8f0;
       }
 
       .menu-title {
-        text-align: center;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.8px;
         text-transform: uppercase;
         color: #475569;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      /* Lamba + etiketi birlikte tasiyan sag ust kose bloğu */
+      /* Sagdaki sync ayarlari baglantisi */
       .sync-status {
-        position: absolute;
-        top: 50%;
-        right: 0;
-        transform: translateY(-50%);
+        flex-shrink: 0;
+        max-width: 55%;
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
         cursor: pointer;
         user-select: none;
-        padding: 2px 4px;
+        padding: 3px 6px;
         margin-right: -4px;
-        border-radius: 5px;
-        transition: background 0.12s ease;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        background: #f8fafc;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease;
       }
 
       .sync-status:hover {
-        background: #f1f5f9;
+        background: #eff6ff;
+        border-color: #bfdbfe;
       }
 
       .sync-status:active {
-        transform: translateY(-50%) scale(0.96);
+        transform: scale(0.96);
       }
 
-      .sync-status:hover .sync-label {
-        text-decoration: underline;
+      .sync-status::before {
+        content: "";
+        flex-shrink: 0;
+        width: 11px;
+        height: 11px;
+        background-color: #64748b;
+        transition: background-color 0.12s ease;
+        /* Chrome ayarlarindaki gibi dairesel senkronizasyon ikonu */
+        -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z'/></svg>");
+        mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z'/></svg>");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+      }
+
+      .sync-status:hover::before {
+        background-color: #2563eb;
       }
 
       .sync-label {
         font-size: 9px;
         font-weight: 800;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
         text-transform: uppercase;
-        color: #94a3b8;
-        transition: color 0.2s ease;
+        color: #64748b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 0.12s ease;
       }
 
-      .sync-status.on .sync-label {
-        color: #16a34a;
-      }
-
-      .sync-status.off .sync-label {
-        color: #dc2626;
-      }
-
-      /* Cihazlardaki gibi on/off durum lambasi (yesil = acik, kirmizi = kapali) */
-      .sync-led {
-        position: relative;
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        background: #94a3b8;
-        box-shadow:
-          inset 0 0 2px rgba(0, 0, 0, 0.45),
-          0 0 0 1px rgba(15, 23, 42, 0.15);
-        transition:
-          background 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      .sync-led::after {
-        content: "";
-        position: absolute;
-        top: 1.5px;
-        left: 2px;
-        width: 4px;
-        height: 3px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.75);
-      }
-
-      .sync-led.on {
-        background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 70%);
-        box-shadow:
-          inset 0 0 2px rgba(0, 0, 0, 0.35),
-          0 0 0 1px rgba(21, 128, 61, 0.35),
-          0 0 6px 1px rgba(34, 197, 94, 0.75);
-      }
-
-      .sync-led.off {
-        background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 70%);
-        box-shadow:
-          inset 0 0 2px rgba(0, 0, 0, 0.35),
-          0 0 0 1px rgba(185, 28, 28, 0.35),
-          0 0 6px 1px rgba(239, 68, 68, 0.75);
+      .sync-status:hover .sync-label {
+        color: #2563eb;
       }
 
       /* 5'li Buton Grid Düzeni (Daha kompakt) */
@@ -163,8 +148,8 @@
 
       /* Minimal Aktif Durum Renkleri */
       .card-recent.active {
-        background: #334155;
-        border-color: #1e293b;
+        background: #9aad2b;
+        border-color: #6a6c0e;
       }
       .card-daily.active {
         background: #2563eb;
@@ -276,15 +261,8 @@
   <body>
     <div class="top-bar">
       <div class="menu-title">Translator Statistics</div>
-      <div
-        class="sync-status"
-        id="sync-status"
-        role="button"
-        tabindex="0"
-        title="Synchronization status"
-      >
-        <span class="sync-label" id="sync-label">Sync --</span>
-        <span class="sync-led" id="sync-led" aria-hidden="true"></span>
+      <div class="sync-status" id="sync-status" role="button" tabindex="0">
+        <span class="sync-label" id="sync-label">Sync Settings</span>
       </div>
     </div>
 

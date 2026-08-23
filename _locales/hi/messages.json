@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "सिंक सेटिंग्स",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "कृपया अपना खाता सिंक करें ताकि एक्सटेंशन पूरे आंकड़े प्राप्त कर सके।",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}

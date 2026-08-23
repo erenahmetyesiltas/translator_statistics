@@ -144,61 +144,43 @@ function bindButtons() {
   });
 }
 
-// Sag ustteki durum lambasi: sync acikken yesil, kapaliyken kirmizi yanar
-async function updateSyncLed() {
-  const led = document.getElementById("sync-led");
-  if (!led) return;
-
-  let isOn = false;
-  try {
-    const settings = await chrome.storage.local.get("syncEnabled");
-    // Ayar hic yazilmadiysa senkronizasyon varsayilan olarak aciktir
-    const enabled = settings.syncEnabled !== false;
-
-    if (enabled) {
-      // chrome.storage.sync gercekten erisilebilir mi diye dogrula
-      await chrome.storage.sync.get(null);
-      isOn = true;
-    }
-  } catch (error) {
-    console.error("Sync durumu okunamadi:", error);
-    isOn = false;
-  }
-
+// Sag ustteki "Sync Settings" baglantisi.
+// Etiket ve aciklama, Chrome'un arayuz diline gore _locales altindan gelir.
+function bindSyncSettings() {
   const wrapper = document.getElementById("sync-status");
   const label = document.getElementById("sync-label");
+  if (!wrapper || !label) return;
 
-  led.classList.toggle("on", isOn);
-  led.classList.toggle("off", !isOn);
+  // getMessage cevirisi bulamazsa bos string doner; o zaman HTML'deki
+  // varsayilan Ingilizce metinler oldugu gibi kalir.
+  const labelText = chrome.i18n.getMessage("syncSettingsLabel");
+  const tooltipText = chrome.i18n.getMessage("syncSettingsTooltip");
 
-  if (wrapper) {
-    wrapper.classList.toggle("on", isOn);
-    wrapper.classList.toggle("off", !isOn);
-    wrapper.title = isOn ? "Synchronization: ON" : "Synchronization: OFF";
-  }
+  if (labelText) label.textContent = labelText;
+  wrapper.title =
+    tooltipText ||
+    "Please, synchronize your account for extension to obtain pure statistics.";
+  wrapper.setAttribute("aria-label", wrapper.title);
 
-  if (label) {
-    label.textContent = isOn ? "Sync On" : "Sync Off";
-  }
-}
-
-// Etikete tiklaninca Chrome'un senkronizasyon ayarlari sayfasini ac.
-// chrome:// adresleri normal link ile acilamaz, chrome.tabs.create gerekir.
-function bindSyncLabel() {
-  const label = document.getElementById("sync-label");
-  if (!label) return;
-
-  label.addEventListener("click", () => {
-    chrome.tabs.create({ url: "chrome://settings/syncSetup" }, () => {
+  const openSyncSettings = () => {
+    // chrome:// adresleri normal link ile acilamaz, chrome.tabs.create gerekir
+    chrome.tabs.create({ url: "chrome://settings/syncSetup/advanced" }, () => {
       window.close();
     });
+  };
+
+  wrapper.addEventListener("click", openSyncSettings);
+  wrapper.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openSyncSettings();
+    }
   });
 }
 
 async function initPopup() {
   bindButtons(); // Butonları her ihtimale karşı baştan dinlemeye al
-  bindSyncLabel();
-  updateSyncLed();
+  bindSyncSettings();
 
   try {
     const db = await openDatabase();
@@ -234,10 +216,3 @@ function escapeHtml(text) {
 }
 
 document.addEventListener("DOMContentLoaded", initPopup);
-
-// Ayar baska bir yerden degistirilirse lamba aninda guncellensin
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "local" && changes.syncEnabled) {
-    updateSyncLed();
-  }
-});

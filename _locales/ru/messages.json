@@ -1,0 +1,10 @@
+{
+  "syncSettingsLabel": {
+    "message": "Настройки синхронизации",
+    "description": "Label of the sync settings link in the popup header"
+  },
+  "syncSettingsTooltip": {
+    "message": "Пожалуйста, синхронизируйте аккаунт, чтобы расширение получало полную статистику.",
+    "description": "Tooltip explaining why account sync is needed"
+  }
+}
