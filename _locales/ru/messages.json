@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Пожалуйста, синхронизируйте аккаунт, чтобы расширение получало полную статистику.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "Последние 5"
+  },
+  "statDaily": {
+    "message": "За день"
+  },
+  "statWeekly": {
+    "message": "За неделю"
+  },
+  "statMonthly": {
+    "message": "За месяц"
+  },
+  "statYearly": {
+    "message": "За год"
+  },
+  "contextMenuTitle": {
+    "message": "перевести «%s» и сохранить"
+  },
+  "headerRecent": {
+    "message": "Последние 5 переведённых слов"
+  },
+  "headerDaily": {
+    "message": "5 самых переводимых слов (за день)"
+  },
+  "headerWeekly": {
+    "message": "5 самых переводимых слов (за неделю)"
+  },
+  "headerMonthly": {
+    "message": "5 самых переводимых слов (за месяц)"
+  },
+  "headerYearly": {
+    "message": "5 самых переводимых слов (за год)"
+  },
+  "feedbackText": {
+    "message": "По жалобам и предложениям пишите на eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Отзыв"
   }
 }

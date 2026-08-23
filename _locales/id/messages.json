@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Sinkronkan akun Anda agar ekstensi memperoleh statistik yang lengkap.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "5 Terakhir"
+  },
+  "statDaily": {
+    "message": "Harian"
+  },
+  "statWeekly": {
+    "message": "Mingguan"
+  },
+  "statMonthly": {
+    "message": "Bulanan"
+  },
+  "statYearly": {
+    "message": "Tahunan"
+  },
+  "contextMenuTitle": {
+    "message": "terjemahkan '%s' dan simpan"
+  },
+  "headerRecent": {
+    "message": "5 Kata Terakhir yang Diterjemahkan"
+  },
+  "headerDaily": {
+    "message": "5 Kata Paling Sering Diterjemahkan (Harian)"
+  },
+  "headerWeekly": {
+    "message": "5 Kata Paling Sering Diterjemahkan (Mingguan)"
+  },
+  "headerMonthly": {
+    "message": "5 Kata Paling Sering Diterjemahkan (Bulanan)"
+  },
+  "headerYearly": {
+    "message": "5 Kata Paling Sering Diterjemahkan (Tahunan)"
+  },
+  "feedbackText": {
+    "message": "Untuk keluhan atau saran, hubungi eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Masukan"
   }
 }

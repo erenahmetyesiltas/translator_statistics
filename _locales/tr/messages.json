@@ -18,5 +18,44 @@
   },
   "languageSaved": {
     "message": "Kaydedildi. Yeni çeviriler bu dile yapılacak."
+  },
+  "statRecent": {
+    "message": "Son 5"
+  },
+  "statDaily": {
+    "message": "Günlük"
+  },
+  "statWeekly": {
+    "message": "Haftalık"
+  },
+  "statMonthly": {
+    "message": "Aylık"
+  },
+  "statYearly": {
+    "message": "Yıllık"
+  },
+  "contextMenuTitle": {
+    "message": "'%s' çevir ve kaydet"
+  },
+  "headerRecent": {
+    "message": "Son Çevrilen 5 Kelime"
+  },
+  "headerDaily": {
+    "message": "En Çok Çevrilen 5 Kelime (Günlük)"
+  },
+  "headerWeekly": {
+    "message": "En Çok Çevrilen 5 Kelime (Haftalık)"
+  },
+  "headerMonthly": {
+    "message": "En Çok Çevrilen 5 Kelime (Aylık)"
+  },
+  "headerYearly": {
+    "message": "En Çok Çevrilen 5 Kelime (Yıllık)"
+  },
+  "feedbackText": {
+    "message": "Şikayetleriniz veya önerileriniz için eayesiltasdev@gmail.com adresi ile iletişime geçebilirsiniz."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Görüş ve Öneri"
   }
 }

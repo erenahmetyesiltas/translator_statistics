@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Zsynchronizuj swoje konto, aby rozszerzenie mogło zebrać pełne statystyki.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "Ostatnie 5"
+  },
+  "statDaily": {
+    "message": "Dziennie"
+  },
+  "statWeekly": {
+    "message": "Tygodn."
+  },
+  "statMonthly": {
+    "message": "Miesięcz."
+  },
+  "statYearly": {
+    "message": "Rocznie"
+  },
+  "contextMenuTitle": {
+    "message": "przetłumacz „%s” i zapisz"
+  },
+  "headerRecent": {
+    "message": "Ostatnich 5 przetłumaczonych słów"
+  },
+  "headerDaily": {
+    "message": "5 najczęściej tłumaczonych słów (dziennie)"
+  },
+  "headerWeekly": {
+    "message": "5 najczęściej tłumaczonych słów (tygodniowo)"
+  },
+  "headerMonthly": {
+    "message": "5 najczęściej tłumaczonych słów (miesięcznie)"
+  },
+  "headerYearly": {
+    "message": "5 najczęściej tłumaczonych słów (rocznie)"
+  },
+  "feedbackText": {
+    "message": "W sprawie uwag lub sugestii pisz na eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Opinia"
   }
 }

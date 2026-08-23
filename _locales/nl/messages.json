@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Synchroniseer je account zodat de extensie volledige statistieken kan verzamelen.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "Laatste 5"
+  },
+  "statDaily": {
+    "message": "Dagelijks"
+  },
+  "statWeekly": {
+    "message": "Wekelijks"
+  },
+  "statMonthly": {
+    "message": "Maandelijks"
+  },
+  "statYearly": {
+    "message": "Jaarlijks"
+  },
+  "contextMenuTitle": {
+    "message": "'%s' vertalen en opslaan"
+  },
+  "headerRecent": {
+    "message": "De laatste 5 vertaalde woorden"
+  },
+  "headerDaily": {
+    "message": "De 5 meest vertaalde woorden (Dagelijks)"
+  },
+  "headerWeekly": {
+    "message": "De 5 meest vertaalde woorden (Wekelijks)"
+  },
+  "headerMonthly": {
+    "message": "De 5 meest vertaalde woorden (Maandelijks)"
+  },
+  "headerYearly": {
+    "message": "De 5 meest vertaalde woorden (Jaarlijks)"
+  },
+  "feedbackText": {
+    "message": "Voor klachten of suggesties, mail naar eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Feedback"
   }
 }

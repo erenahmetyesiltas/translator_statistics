@@ -38,12 +38,36 @@ function getPeriodStartTime(period) {
   return 0;
 }
 
+// Sayfanin dilini arayuz diline esitle. text-transform: uppercase kurali
+// dile duyarlidir: lang="tr" olmadan "Cevrilen" -> "CEVRILEN" olur, dogrusu
+// "CEVRILEN" yerine Turkce'ye ozgu noktali I ile yazilmasidir.
+function applyUiLanguage() {
+  const uiLang = chrome.i18n.getUILanguage();
+  if (uiLang) document.documentElement.lang = uiLang;
+}
+
+// Tarayici diline gore metin; ceviri yoksa Ingilizce varsayilan kullanilir.
+function getText(key, fallback) {
+  return (key && chrome.i18n.getMessage(key)) || fallback;
+}
+
+// Kart altindaki bolum basliklarinin i18n anahtarlari
+const HEADER_KEYS = {
+  daily: "headerDaily",
+  weekly: "headerWeekly",
+  monthly: "headerMonthly",
+  yearly: "headerYearly",
+};
+
 function displayView(viewType) {
   const container = document.getElementById("recent-words");
   const titleEl = document.getElementById("section-title");
 
   if (viewType === "recent") {
-    titleEl.textContent = "The Last 5 Translated Words";
+    titleEl.textContent = getText(
+      "headerRecent",
+      "The Last 5 Translated Words",
+    );
 
     if (allRecords.length === 0) {
       container.innerHTML = `<div class="empty-msg">No translation records found yet.</div>`;
@@ -80,7 +104,10 @@ function displayView(viewType) {
     yearly: "Yearly",
   };
 
-  titleEl.textContent = `The Top 5 Most Translated Words (${periodNames[viewType]})`;
+  titleEl.textContent = getText(
+    HEADER_KEYS[viewType],
+    `The Top 5 Most Translated Words (${periodNames[viewType]})`,
+  );
 
   const filtered = allRecords.filter((rec) => rec.timestamp >= startTime);
 
@@ -147,8 +174,24 @@ function bindButtons() {
 // Ceviri bulunamazsa HTML'deki varsayilan Ingilizce metin oldugu gibi kalir.
 function applyMessage(element, key) {
   if (!element) return;
-  const text = chrome.i18n.getMessage(key);
+  const text = getText(key, "");
   if (text) element.textContent = text;
+}
+
+// Istatistik kartlarinin etiketleri (data-type -> i18n anahtari)
+const STAT_LABEL_KEYS = {
+  recent: "statRecent",
+  daily: "statDaily",
+  weekly: "statWeekly",
+  monthly: "statMonthly",
+  yearly: "statYearly",
+};
+
+function localizeStatCards() {
+  document.querySelectorAll(".stat-card").forEach((card) => {
+    const key = STAT_LABEL_KEYS[card.getAttribute("data-type")];
+    if (key) applyMessage(card.querySelector(".stat-title"), key);
+  });
 }
 
 // Hedef dil ayari. background.js ceviri isteginde ayni anahtari okur.
@@ -170,7 +213,8 @@ function bindLanguageSettings() {
   applyMessage(title, "languagePanelTitle");
   applyMessage(hint, "languageHint");
   const savedText =
-    chrome.i18n.getMessage("languageSaved") || "Saved. New translations will use this language.";
+    chrome.i18n.getMessage("languageSaved") ||
+    "Saved. New translations will use this language.";
   const hintText = hint ? hint.textContent : "";
 
   chrome.storage.local.get(TARGET_LANG_KEY, (data) => {
@@ -248,10 +292,48 @@ function bindSyncSettings() {
   });
 }
 
+// Alt bilgideki geri bildirim satiri: Gmail'de yeni ileti penceresi acar.
+const FEEDBACK_EMAIL = "eayesiltasdev@gmail.com";
+
+function bindFeedback() {
+  const box = document.getElementById("feedback");
+  const text = document.getElementById("feedback-text");
+  if (!box) return;
+
+  applyMessage(text, "feedbackText");
+
+  const openMail = () => {
+    // Konu onden doldurulunca Gmail imleci dogrudan mesaj govdesine koyar;
+    // aksi halde imlec To alaninda kalir ve orada Enter satir atlatmaz.
+    const subject = getText(
+      "feedbackSubject",
+      "Translator Statistics - Feedback",
+    );
+    chrome.tabs.create({
+      url:
+        "https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=" +
+        encodeURIComponent(FEEDBACK_EMAIL) +
+        "&su=" +
+        encodeURIComponent(subject),
+    });
+  };
+
+  box.addEventListener("click", openMail);
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openMail();
+    }
+  });
+}
+
 async function initPopup() {
   bindButtons(); // Butonları her ihtimale karşı baştan dinlemeye al
+  applyUiLanguage();
+  localizeStatCards();
   bindSyncSettings();
   bindLanguageSettings();
+  bindFeedback();
 
   try {
     const db = await openDatabase();

@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "يرجى مزامنة حسابك لتحصل الإضافة على إحصاءات كاملة.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "آخر 5"
+  },
+  "statDaily": {
+    "message": "يومي"
+  },
+  "statWeekly": {
+    "message": "أسبوعي"
+  },
+  "statMonthly": {
+    "message": "شهري"
+  },
+  "statYearly": {
+    "message": "سنوي"
+  },
+  "contextMenuTitle": {
+    "message": "ترجمة '%s' وحفظها"
+  },
+  "headerRecent": {
+    "message": "آخر 5 كلمات مترجمة"
+  },
+  "headerDaily": {
+    "message": "أكثر 5 كلمات ترجمةً (يومي)"
+  },
+  "headerWeekly": {
+    "message": "أكثر 5 كلمات ترجمةً (أسبوعي)"
+  },
+  "headerMonthly": {
+    "message": "أكثر 5 كلمات ترجمةً (شهري)"
+  },
+  "headerYearly": {
+    "message": "أكثر 5 كلمات ترجمةً (سنوي)"
+  },
+  "feedbackText": {
+    "message": "للشكاوى أو الاقتراحات، تواصل عبر eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – ملاحظات"
   }
 }

@@ -154,7 +154,9 @@ chrome.runtime.onInstalled.addListener(async () => {
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: general_id,
-    title: "translate '%s' and save",
+    // Baslik tarayici diline gore _locales altindan gelir; %s secili metindir
+    title:
+      chrome.i18n.getMessage("contextMenuTitle") || "translate '%s' and save",
     contexts: ["selection"],
   });
 

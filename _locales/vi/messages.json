@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Vui lòng đồng bộ tài khoản để tiện ích có được thống kê đầy đủ.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "5 gần nhất"
+  },
+  "statDaily": {
+    "message": "Hàng ngày"
+  },
+  "statWeekly": {
+    "message": "Hàng tuần"
+  },
+  "statMonthly": {
+    "message": "Hàng tháng"
+  },
+  "statYearly": {
+    "message": "Hàng năm"
+  },
+  "contextMenuTitle": {
+    "message": "dịch '%s' và lưu"
+  },
+  "headerRecent": {
+    "message": "5 từ được dịch gần nhất"
+  },
+  "headerDaily": {
+    "message": "5 từ được dịch nhiều nhất (Hàng ngày)"
+  },
+  "headerWeekly": {
+    "message": "5 từ được dịch nhiều nhất (Hàng tuần)"
+  },
+  "headerMonthly": {
+    "message": "5 từ được dịch nhiều nhất (Hàng tháng)"
+  },
+  "headerYearly": {
+    "message": "5 từ được dịch nhiều nhất (Hàng năm)"
+  },
+  "feedbackText": {
+    "message": "Mọi khiếu nại hoặc góp ý, liên hệ eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Góp ý"
   }
 }

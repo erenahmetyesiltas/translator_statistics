@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "कृपया अपना खाता सिंक करें ताकि एक्सटेंशन पूरे आंकड़े प्राप्त कर सके।",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "पिछले 5"
+  },
+  "statDaily": {
+    "message": "दैनिक"
+  },
+  "statWeekly": {
+    "message": "साप्ताहिक"
+  },
+  "statMonthly": {
+    "message": "मासिक"
+  },
+  "statYearly": {
+    "message": "वार्षिक"
+  },
+  "contextMenuTitle": {
+    "message": "'%s' का अनुवाद करें और सहेजें"
+  },
+  "headerRecent": {
+    "message": "अंतिम 5 अनुवादित शब्द"
+  },
+  "headerDaily": {
+    "message": "सबसे अधिक अनुवादित 5 शब्द (दैनिक)"
+  },
+  "headerWeekly": {
+    "message": "सबसे अधिक अनुवादित 5 शब्द (साप्ताहिक)"
+  },
+  "headerMonthly": {
+    "message": "सबसे अधिक अनुवादित 5 शब्द (मासिक)"
+  },
+  "headerYearly": {
+    "message": "सबसे अधिक अनुवादित 5 शब्द (वार्षिक)"
+  },
+  "feedbackText": {
+    "message": "शिकायत या सुझाव के लिए eayesiltasdev@gmail.com पर संपर्क करें।"
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – प्रतिक्रिया"
   }
 }

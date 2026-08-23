@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "请同步您的帐户，以便扩展程序获取完整的统计数据。",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "最近5个"
+  },
+  "statDaily": {
+    "message": "每日"
+  },
+  "statWeekly": {
+    "message": "每周"
+  },
+  "statMonthly": {
+    "message": "每月"
+  },
+  "statYearly": {
+    "message": "每年"
+  },
+  "contextMenuTitle": {
+    "message": "翻译“%s”并保存"
+  },
+  "headerRecent": {
+    "message": "最近翻译的 5 个单词"
+  },
+  "headerDaily": {
+    "message": "翻译次数最多的 5 个单词（每日）"
+  },
+  "headerWeekly": {
+    "message": "翻译次数最多的 5 个单词（每周）"
+  },
+  "headerMonthly": {
+    "message": "翻译次数最多的 5 个单词（每月）"
+  },
+  "headerYearly": {
+    "message": "翻译次数最多的 5 个单词（每年）"
+  },
+  "feedbackText": {
+    "message": "如有投诉或建议，请联系 eayesiltasdev@gmail.com。"
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – 反馈"
   }
 }

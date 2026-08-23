@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "default_locale": "en",
-  "name": "Translator Stats",
+  "name": "Translator Statistics",
   "version": "1.0",
   "description": "A Chrome extension that provides translation statistics.",
   "permissions": ["contextMenus", "storage", "unlimitedStorage", "scripting"],
@@ -13,7 +13,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Translator Stats",
+    "default_title": "Translator Statistics",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",

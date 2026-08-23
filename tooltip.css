@@ -1,7 +1,7 @@
 #my-extension-tooltip {
   position: absolute;
   z-index: 999999;
-  background: rgba(159, 152, 141, 0.974);
+  background: rgb(255, 255, 255);
   color: #333333;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -15,7 +15,7 @@
 
 .tooltip-header {
   font-weight: bold;
-  color: #1a73e8;
+  color: #009000;
   margin-bottom: 6px;
   border-bottom: 1px solid #eee;
   padding-bottom: 4px;

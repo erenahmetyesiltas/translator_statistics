@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "請同步您的帳戶，以便擴充功能取得完整的統計資料。",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "最近5個"
+  },
+  "statDaily": {
+    "message": "每日"
+  },
+  "statWeekly": {
+    "message": "每週"
+  },
+  "statMonthly": {
+    "message": "每月"
+  },
+  "statYearly": {
+    "message": "每年"
+  },
+  "contextMenuTitle": {
+    "message": "翻譯「%s」並儲存"
+  },
+  "headerRecent": {
+    "message": "最近翻譯的 5 個單字"
+  },
+  "headerDaily": {
+    "message": "翻譯次數最多的 5 個單字（每日）"
+  },
+  "headerWeekly": {
+    "message": "翻譯次數最多的 5 個單字（每週）"
+  },
+  "headerMonthly": {
+    "message": "翻譯次數最多的 5 個單字（每月）"
+  },
+  "headerYearly": {
+    "message": "翻譯次數最多的 5 個單字（每年）"
+  },
+  "feedbackText": {
+    "message": "如有投訴或建議，請聯絡 eayesiltasdev@gmail.com。"
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – 意見回饋"
   }
 }

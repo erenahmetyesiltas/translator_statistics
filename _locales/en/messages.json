@@ -18,5 +18,44 @@
   },
   "languageSaved": {
     "message": "Saved. New translations will use this language."
+  },
+  "statRecent": {
+    "message": "Last 5"
+  },
+  "statDaily": {
+    "message": "Daily"
+  },
+  "statWeekly": {
+    "message": "Weekly"
+  },
+  "statMonthly": {
+    "message": "Monthly"
+  },
+  "statYearly": {
+    "message": "Yearly"
+  },
+  "contextMenuTitle": {
+    "message": "translate '%s' and save"
+  },
+  "headerRecent": {
+    "message": "The Last 5 Translated Words"
+  },
+  "headerDaily": {
+    "message": "The Top 5 Most Translated Words (Daily)"
+  },
+  "headerWeekly": {
+    "message": "The Top 5 Most Translated Words (Weekly)"
+  },
+  "headerMonthly": {
+    "message": "The Top 5 Most Translated Words (Monthly)"
+  },
+  "headerYearly": {
+    "message": "The Top 5 Most Translated Words (Yearly)"
+  },
+  "feedbackText": {
+    "message": "For complaints or suggestions, contact eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Feedback"
   }
 }

@@ -12,10 +12,10 @@ function showTranslationTooltip(word, translation) {
   tooltip.id = "my-extension-tooltip";
 
   tooltip.innerHTML = `
-    <div class="tooltip-header">🔍 Translator Stats</div>
+    <div class="tooltip-header">🔍 Translator Statistics</div>
     <div class="tooltip-body">
       <div><strong>${word}</strong></div>
-      <div style="margin-top: 4px; color: #fa0404; font-weight: bold;">${translation}</div>
+      <div style="margin-top: 4px; color: #800000; font-weight: bold;">${translation}</div>
     </div>
     <button class="tooltip-close-btn">Close</button>
   `;

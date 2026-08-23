@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "拡張機能が正確な統計を取得できるよう、アカウントを同期してください。",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "最新5件"
+  },
+  "statDaily": {
+    "message": "日別"
+  },
+  "statWeekly": {
+    "message": "週別"
+  },
+  "statMonthly": {
+    "message": "月別"
+  },
+  "statYearly": {
+    "message": "年別"
+  },
+  "contextMenuTitle": {
+    "message": "「%s」を翻訳して保存"
+  },
+  "headerRecent": {
+    "message": "最近翻訳した5つの単語"
+  },
+  "headerDaily": {
+    "message": "最も翻訳された5つの単語（日別）"
+  },
+  "headerWeekly": {
+    "message": "最も翻訳された5つの単語（週別）"
+  },
+  "headerMonthly": {
+    "message": "最も翻訳された5つの単語（月別）"
+  },
+  "headerYearly": {
+    "message": "最も翻訳された5つの単語（年別）"
+  },
+  "feedbackText": {
+    "message": "ご意見・ご要望は eayesiltasdev@gmail.com までご連絡ください。"
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – ご意見"
   }
 }

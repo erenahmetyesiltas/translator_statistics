@@ -6,5 +6,44 @@
   "syncSettingsTooltip": {
     "message": "Sincronize sua conta para que a extensão obtenha estatísticas completas.",
     "description": "Tooltip explaining why account sync is needed"
+  },
+  "statRecent": {
+    "message": "Últimas 5"
+  },
+  "statDaily": {
+    "message": "Diário"
+  },
+  "statWeekly": {
+    "message": "Semanal"
+  },
+  "statMonthly": {
+    "message": "Mensal"
+  },
+  "statYearly": {
+    "message": "Anual"
+  },
+  "contextMenuTitle": {
+    "message": "traduzir \"%s\" e salvar"
+  },
+  "headerRecent": {
+    "message": "As últimas 5 palavras traduzidas"
+  },
+  "headerDaily": {
+    "message": "As 5 palavras mais traduzidas (Diário)"
+  },
+  "headerWeekly": {
+    "message": "As 5 palavras mais traduzidas (Semanal)"
+  },
+  "headerMonthly": {
+    "message": "As 5 palavras mais traduzidas (Mensal)"
+  },
+  "headerYearly": {
+    "message": "As 5 palavras mais traduzidas (Anual)"
+  },
+  "feedbackText": {
+    "message": "Para reclamações ou sugestões, escreva para eayesiltasdev@gmail.com."
+  },
+  "feedbackSubject": {
+    "message": "Translator Stats – Feedback"
   }
 }
