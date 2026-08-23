@@ -150,6 +150,8 @@ async function saveTranslationWithSync(word, translation) {
 
 // Context Menu Oluşturma
 chrome.runtime.onInstalled.addListener(async () => {
+  // Once temizle: aksi halde reload sonrasi "duplicate id" hatasi olusabilir
+  await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: general_id,
     title: "translate '%s' and save",
